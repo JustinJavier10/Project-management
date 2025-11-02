@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green IT Project - Justin Javier</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; line-height: 1.6; color: #333; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+        header { background: rgba(255, 255, 255, 0.95); box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+        nav { max-width: 1200px; margin: 0 auto; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: #667eea; }
+        .nav-links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .nav-links button { padding: 0.5rem 1rem; background: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer; transition: 0.3s; font-size: 0.85rem; }
+        .nav-links button:hover { background: #764ba2; transform: translateY(-2px); }
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 2rem; }
+        .hero { background: white; border-radius: 15px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2); text-align: center; }
+        .hero h1 { color: #667eea; font-size: 2rem; margin-bottom: 1rem; }
+        .student-info { display: flex; justify-content: center; gap: 2rem; margin-top: 1rem; flex-wrap: wrap; }
+        .info-item { background: #f0f0f0; padding: 0.5rem 1.5rem; border-radius: 20px; }
+        section { background: white; border-radius: 15px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        h2 { color: #667eea; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 3px solid #667eea; }
+        h3 { color: #764ba2; margin-top: 1rem; margin-bottom: 0.5rem; }
+        .gantt-container { overflow-x: auto; margin: 1rem 0; background: #f9f9f9; padding: 1rem; border-radius: 10px; }
+        .gantt-chart { min-width: 800px; }
+        .gantt-header, .gantt-row { display: grid; grid-template-columns: 180px repeat(16, 1fr); gap: 2px; margin-bottom: 3px; align-items: center; }
+        .task-name { background: #667eea; color: white; padding: 0.4rem; border-radius: 5px; font-size: 0.8rem; }
+        .gantt-cell { height: 25px; background: #f0f0f0; border-radius: 3px; }
+        .gantt-bar { background: linear-gradient(135deg, #667eea, #764ba2); height: 25px; border-radius: 5px; }
+        .milestone { background: #ffd700; width: 25px; height: 25px; transform: rotate(45deg); position: relative; left: 50%; }
+        .project-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin: 1rem 0; }
+        .stat-card { background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 1.5rem; border-radius: 10px; text-align: center; }
+        .stat-card h3 { color: white; margin: 0; font-size: 1.8rem; }
+        .image-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin: 1rem 0; }
+        .image-card { background: #f9f9f9; border-radius: 10px; overflow: hidden; box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
+        .image-placeholder { width: 100%; height: 150px; background: linear-gradient(135deg, #667eea, #764ba2); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; font-weight: bold; }
+        .image-caption { padding: 0.8rem; text-align: center; font-weight: 500; }
+        ul, ol { margin-left: 2rem; margin-bottom: 1rem; }
+        li { margin-bottom: 0.3rem; }
+        .subscription-section { background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 2rem; border-radius: 15px; text-align: center; margin-top: 2rem; }
+        .subscription-section h2 { color: white; border-bottom: 3px solid white; display: inline-block; }
+        .subscription-form { max-width: 500px; margin: 1.5rem auto 0; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+        .subscription-form input { flex: 1; min-width: 250px; padding: 0.8rem; border: none; border-radius: 5px; }
+        .subscription-form button { padding: 0.8rem 2rem; background: white; color: #667eea; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .subscription-form button:hover { transform: scale(1.05); }
+        .message { margin-top: 1rem; padding: 1rem; background: rgba(255,255,255,0.2); border-radius: 5px; display: none; }
+        footer { background: rgba(255, 255, 255, 0.95); text-align: center; padding: 2rem; margin-top: 3rem; }
+        table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+        th, td { padding: 0.8rem; text-align: left; border: 1px solid #ddd; }
+        th { background: #667eea; color: white; }
+        tr:nth-child(even) { background: #f9f9f9; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">🌱 Green IT Project</div>
+            <div class="nav-links">
+                <button onclick="scrollToSection('task1')">Strategy</button>
+                <button onclick="scrollToSection('task2')">Solution</button>
+                <button onclick="scrollToSection('task3')">Charter</button>
+                <button onclick="scrollToSection('task4')">Document</button>
+                <button onclick="scrollToSection('task5')">Closure</button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <h1>🌍 Green IT Project Management</h1>
+            <p>Sustainable Technology for Wells International College</p>
+            <div class="student-info">
+                <div class="info-item"><strong>Student:</strong> Justin Javier</div>
+                <div class="info-item"><strong>ID:</strong> 18979</div>
+            </div>
+        </div>
+
+        <section>
+            <h2>📊 Project Overview</h2>
+            <div class="project-stats">
+                <div class="stat-card"><h3>16</h3><p>Months</p></div>
+                <div class="stat-card"><h3>$1.2M</h3><p>Budget</p></div>
+                <div class="stat-card"><h3>12</h3><p>Tasks</p></div>
+                <div class="stat-card"><h3>50</h3><p>Users</p></div>
+            </div>
+            <p>Wells International College's Green IT initiative aims to reduce environmental impact, cut costs, and improve operational efficiency through sustainable technology implementation.</p>
+        </section>
+
+        <section id="task1">
+            <h2>Task 1: Business Strategy & Gap Analysis</h2>
+            <h3>Green IT Business Strategy</h3>
+            <p>The strategy focuses on three pillars: environmental stewardship, cost optimization, and operational efficiency. We aim to reduce the college's carbon footprint through energy-efficient technologies, server virtualization, and e-waste recycling programs while achieving significant cost savings.</p>
+            
+            <h3>Gap Analysis</h3>
+            <ul>
+                <li><strong>Legacy Hardware:</strong> 60% of devices over 5 years old, consuming excessive power</li>
+                <li><strong>Data Center Efficiency:</strong> PUE ratio of 2.0 needs improvement to 1.5</li>
+                <li><strong>Paper Dependency:</strong> 85% of processes still paper-based</li>
+                <li><strong>Awareness:</strong> Only 30% of staff understand green IT practices</li>
+                <li><strong>Monitoring:</strong> No real-time energy tracking systems</li>
+            </ul>
+            
+            <p><strong>Required Changes:</strong> Energy Star certified hardware, 40% server virtualization, document management systems, staff training, and intelligent power management.</p>
+
+            <div class="image-gallery">
+                <div class="image-card">
+                    <div class="image-placeholder">🌱 Green Vision</div>
+                    <div class="image-caption">Sustainability Strategy</div>
+                </div>
+                <div class="image-card">
+                    <div class="image-placeholder">📊 Gap Analysis</div>
+                    <div class="image-caption">Current vs Target</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="task2">
+            <h2>Task 2: Recommended Solution</h2>
+            <h3>Hybrid PM Approach</h3>
+            <p>After comparing various tools, I recommend a hybrid solution: <strong>Microsoft Project</strong> for traditional planning and <strong>Jira</strong> for agile execution, supported by <strong>Power BI</strong> for sustainability metrics.</p>
+            
+            <h3>Justification:</h3>
+            <ul>
+                <li><strong>Dual Methodology:</strong> Waterfall for infrastructure, Agile for software development</li>
+                <li><strong>Scalability:</strong> Grows from 50 to future expansion</li>
+                <li><strong>Integration:</strong> Real-time dashboards for energy and cost tracking</li>
+                <li><strong>Budget Fit:</strong> $15K annual cost (1.25% of project budget)</li>
+                <li><strong>Expertise:</strong> Staff already familiar with Microsoft ecosystem</li>
+            </ul>
+
+            <div class="image-gallery">
+                <div class="image-card">
+                    <div class="image-placeholder">⚖️ Balance</div>
+                    <div class="image-caption">Supply vs Demand</div>
+                </div>
+                <div class="image-card">
+                    <div class="image-placeholder">🔧 Tools</div>
+                    <div class="image-caption">Hybrid Approach</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="task3">
+            <h2>Task 3: Project Charter</h2>
+            <table>
+                <tr><th>Project Name</th><td>WIC Green IT Transformation</td></tr>
+                <tr><th>Project Manager</th><td>Justin Javier (ID: 18979)</td></tr>
+                <tr><th>Sponsor</th><td>Chief Information Officer</td></tr>
+                <tr><th>Start Date</th><td>January 1, 2025</td></tr>
+                <tr><th>End Date</th><td>April 30, 2026 (16 months)</td></tr>
+                <tr><th>Budget</th><td>$1,200,000 USD</td></tr>
+            </table>
+
+            <h3>Objective</h3>
+            <p>Transform WIC into a sustainable institution by reducing energy consumption 30%, carbon footprint 40%, paper usage 85%, achieving $350K annual savings.</p>
+
+            <h3>Team Roles</h3>
+            <ul>
+                <li><strong>Project Manager:</strong> Justin Javier - Overall leadership, budget, risk management</li>
+                <li><strong>IT Lead:</strong> Server virtualization, infrastructure upgrades</li>
+                <li><strong>Dev Lead:</strong> Software implementation, system integration</li>
+                <li><strong>Change Specialist:</strong> Training, adoption monitoring</li>
+                <li><strong>Sustainability Advisor:</strong> Best practices, certification</li>
+            </ul>
+
+            <h3>Stakeholders</h3>
+            <p>Board of Directors, CIO, Faculty, Staff, Students, IT Department, Facilities, Vendors, Certification Bodies</p>
+        </section>
+
+        <section id="task4">
+            <h2>Task 4: Project Documentation</h2>
+            
+            <h3>Work Breakdown Structure</h3>
+            <div style="background: #f9f9f9; padding: 1rem; border-radius: 10px; font-size: 0.9rem;">
+                <strong>1.0 Green IT Project</strong><br>
+                &nbsp;&nbsp;1.1 Initiation - Charter, Stakeholders, Kickoff<br>
+                &nbsp;&nbsp;1.2 Planning - Audit, Requirements, Detailed Plan<br>
+                &nbsp;&nbsp;1.3 Infrastructure - Hardware, Virtualization, Cloud<br>
+                &nbsp;&nbsp;1.4 Software - Document Mgmt, Collaboration, Monitoring<br>
+                &nbsp;&nbsp;1.5 Change Mgmt - Training Development & Delivery<br>
+                &nbsp;&nbsp;1.6 Testing - Integration & User Acceptance<br>
+                &nbsp;&nbsp;1.7 Closure - Documentation, Lessons, Sign-off
+            </div>
+
+            <h3>Gantt Chart</h3>
+            <div class="gantt-container">
+                <div class="gantt-chart">
+                    <div class="gantt-header">
+                        <div style="font-size: 0.75rem; font-weight: bold;">Task</div>
+                        <div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div>
+                        <div>9</div><div>10</div><div>11</div><div>12</div><div>13</div><div>14</div><div>15</div><div>16</div>
+                    </div>
+                    <div class="gantt-row">
+                        <div class="task-name">Initiation</div>
+                        <div class="gantt-bar"></div><div class="gantt-bar"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div>
+                    </div>
+                    <div class="gantt-row">
+                        <div class="task-name">Planning</div>
+                        <div class="gantt-bar"></div><div class="gantt-bar"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div>
+                    </div>
+                    <div class="gantt-row">
+                        <div class="task-name">Hardware</div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-bar"></div><div class="gantt-bar"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                    </div>
+                    <div class="gantt-row">
+                        <div class="task-name">Virtualization</div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-bar"></div><div class="gantt-bar"></div><div class="gantt-bar"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div>
+                    </div>
+                    <div class="gantt-row">
+                        <div class="task-name">Cloud Migration</div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-bar"></div><div class="gantt-bar"></div><div class="gantt-bar"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                    </div>
+                    <div class="gantt-row">
+                        <div class="task-name">Document System</div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-bar"></div><div class="gantt-bar"></div><div class="gantt-bar"></div><div class="gantt-bar"></div><div class="gantt-bar"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div>
+                    </div>
+                    <div class="gantt-row">
+                        <div class="task-name">Energy Monitor</div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-bar"></div><div class="gantt-bar"></div><div class="gantt-bar"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div>
+                    </div>
+                    <div class="gantt-row">
+                        <div class="task-name">Training</div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-cell"></div>
+                        <div class="gantt-bar"></div><div class="gantt-bar"></div><div class="gantt-bar"></div><div class="gantt-bar"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                    </div>
+                    <div class="gantt-row">
+                        <div class="task-name">Testing</div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-bar"></div><div class="gantt-bar"></div><div class="gantt-bar"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div>
+                    </div>
+                    <div class="gantt-row">
+                        <div class="task-name">Closure</div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-bar"></div><div class="gantt-bar"></div>
+                    </div>
+                    <div class="gantt-row">
+                        <div class="task-name">🔷 Phase 1 Done</div>
+                        <div class="gantt-cell"></div><div class="milestone"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div>
+                    </div>
+                    <div class="gantt-row">
+                        <div class="task-name">🔷 Go-Live</div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="milestone"></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Budget Breakdown</h3>
+            <table>
+                <tr><th>Category</th><th>Amount</th></tr>
+                <tr><td>Hardware (80 workstations, servers)</td><td>$450,000</td></tr>
+                <tr><td>Software Licenses</td><td>$180,000</td></tr>
+                <tr><td>Cloud Services (16 months)</td><td>$120,000</td></tr>
+                <tr><td>Consulting Services</td><td>$250,000</td></tr>
+                <tr><td>Training & Change Management</td><td>$100,000</td></tr>
+                <tr><td>Contingency (10%)</td><td>$100,000</td></tr>
+                <tr><th>Total</th><th>$1,200,000</th></tr>
+            </table>
+
+            <h3>Risk Management</h3>
+            <ul>
+                <li><strong>Staff Resistance:</strong> Comprehensive training & executive support</li>
+                <li><strong>Hardware Delays:</strong> Early ordering, alternative suppliers</li>
+                <li><strong>Budget Overrun:</strong> 10% contingency, monthly reviews</li>
+                <li><strong>Integration Issues:</strong> Thorough testing, vendor support</li>
+            </ul>
+
+            <div class="image-gallery">
+                <div class="image-card">
+                    <div class="image-placeholder">📊 Budget</div>
+                    <div class="image-caption">Resource Allocation</div>
+                </div>
+                <div class="image-card">
+                    <div class="image-placeholder">📈 Progress</div>
+                    <div class="image-caption">Project Tracking</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="task5">
+            <h2>Task 5: Project Closure</h2>
+            
+            <h3>1. Project Sign-off Document</h3>
+            <div style="background: #f9f9f9; padding: 1.5rem; border-radius: 10px; border: 2px solid #667eea;">
+                <h4 style="color: #667eea; text-align: center;">OFFICIAL PROJECT SIGN-OFF</h4>
+                <table style="margin-top: 1rem;">
+                    <tr><th>Project Manager</th><td>Justin Javier (ID: 18979)</td></tr>
+                    <tr><th>Start Date</th><td>January 1, 2025</td></tr>
+                    <tr><th>Finish Date</th><td>April 25, 2026</td></tr>
+                    <tr><th>Final Budget</th><td>$1,185,000 (Under by $15K)</td></tr>
+                    <tr><th>Status</th><td style="color: green; font-weight: bold;">✅ COMPLETED</td></tr>
+                </table>
+                <p style="margin-top: 1rem;"><strong>Issues:</strong> Hardware delayed 3 weeks (resolved), staff resistance (overcome), minor integration issues (fixed).</p>
+            </div>
+
+            <h3>2. Project Evaluation</h3>
+            
+            <h4>Budget Performance: EXCELLENT ✅</h4>
+            <p>Completed 1.25% under budget ($15K savings). All categories on or under budget.</p>
+            
+            <h4>Quality: EXCELLENT ✅</h4>
+            <ul>
+                <li>Energy dashboard: 99.8% uptime</li>
+                <li>User satisfaction: 4.5/5</li>
+                <li>Staff adoption: 92% (target 85%)</li>
+                <li>Training pass rate: 95%</li>
+            </ul>
+
+            <h4>Benefits: EXCEEDS EXPECTATIONS 🌟</h4>
+            <table>
+                <tr><th>Benefit</th><th>Target</th><th>Achieved</th></tr>
+                <tr><td>Energy Reduction</td><td>30%</td><td style="color: green;">35% ✅</td></tr>
+                <tr><td>Carbon Reduction</td><td>40%</td><td style="color: green;">45% ✅</td></tr>
+                <tr><td>Paper Reduction</td><td>85%</td><td style="color: green;">90% ✅</td></tr>
+                <tr><td>Annual Savings</td><td>$350K</td><td style="color: green;">$385K ✅</td></tr>
+                <tr><td>ROI Timeline</td><td>24 mo</td><td style="color: green;">22 mo ✅</td></tr>
+            </table>
+
+            <h3>3. Lessons Learned</h3>
+            <h4>What Worked Well:</h4>
+            <ul>
+                <li>Early stakeholder engagement created buy-in</li>
+                <li>Hybrid PM methodology suited project phases</li>
+                <li>Comprehensive training prevented resistance</li>
+                <li>Weekly team meetings kept everyone aligned</li>
+            </ul>
+
+            <h4>Areas for Improvement:</h4>
+            <ul>
+                <li>Hardware procurement should start earlier (add 1 month buffer)</li>
+                <li>Need more detailed legacy system documentation</li>
+                <li>Communication with facilities could be more frequent</li>
+            </ul>
+
+            <h4>For Future Projects:</h4>
+            <ul>
+                <li>Always include 2-month hardware lead time</li>
+                <li>Start change management earlier (Month 1 vs Month 9)</li>
+                <li>Increase testing phase by 20%</li>
+                <li>Document integration points before starting</li>
+            </ul>
+
+            <div class="image-gallery">
+                <div class="image-card">
+                    <div class="image-placeholder">✅ Sign-off</div>
+                    <div class="image-caption">Project Completed</div>
+                </div>
+                <div class="
